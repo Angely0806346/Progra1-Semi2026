@@ -85,7 +85,9 @@
             this.Controls.Add(this.ltsRespuesta);
             this.Controls.Add(this.btnCalcular);
             this.Name = "Form1";
-            this.Text = "Conversor de Longitud";
+            this.BackColor = System.Drawing.Color.FromArgb(240, 245, 250);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Conversor de longitud";
             this.ResumeLayout(false);
             this.PerformLayout();
 
