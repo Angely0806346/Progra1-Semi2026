@@ -87,7 +87,7 @@
             this.Name = "Form1";
             this.BackColor = System.Drawing.Color.FromArgb(240, 245, 250);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Conversor de longitud";
+            this.Text = "Conversor de longitud - Angely";
             this.ResumeLayout(false);
             this.PerformLayout();
 
