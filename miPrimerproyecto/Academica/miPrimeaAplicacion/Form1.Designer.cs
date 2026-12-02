@@ -397,7 +397,7 @@
             this.Name = "Form1";
             this.BackColor = System.Drawing.Color.FromArgb(240, 245, 250);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Administración de alumnos";
+            this.Text = "Administración de alumnos - Angely";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.grbDatos.ResumeLayout(false);
             this.grbDatos.PerformLayout();
