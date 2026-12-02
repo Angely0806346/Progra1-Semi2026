@@ -85,7 +85,9 @@
             this.Controls.Add(this.lblSerie);
             this.Controls.Add(this.btnProcesar);
             this.Name = "Form1";
-            this.Text = "Conversor de Longitud";
+            this.BackColor = System.Drawing.Color.FromArgb(240, 245, 250);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Procesamiento de series";
             this.ResumeLayout(false);
             this.PerformLayout();
 
