@@ -1,0 +1,12 @@
+using System;
+using System.Linq;
+using System.Drawing;
+using System.Windows.Forms;
+namespace RegistroAcademico {
+static class Program {
+[STAThread] static void Main(){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new Ventana());}
+}
+public class Ventana : Form { public Ventana(){ Text="Registro de alumnos"; ClientSize=new Size(505,340); StartPosition=FormStartPosition.CenterScreen; BackColor=Color.FromArgb(240,245,250);
+var datos=new System.Data.DataTable(); datos.Columns.Add("Código"); datos.Columns.Add("Nombre"); var codigo=new TextBox{Left=20,Top=45,Width=120}; var nombre=new TextBox{Left=155,Top=45,Width=290}; var tabla=new DataGridView{Left=20,Top=120,Width=460,Height=190,DataSource=datos,ReadOnly=true,AllowUserToAddRows=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,MultiSelect=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill}; var agregar=new Button{Text="Agregar",Left=20,Top=80}; var eliminar=new Button{Text="Eliminar",Left=110,Top=80}; var editar=new Button{Text="Modificar",Left=200,Top=80}; Action<bool> guardar=(mod)=>{if(string.IsNullOrWhiteSpace(codigo.Text)||string.IsNullOrWhiteSpace(nombre.Text)){MessageBox.Show("Complete los campos");return;} var fila=mod&&tabla.CurrentRow!=null?tabla.CurrentRow.DataBoundItem as System.Data.DataRowView:null; if(mod&&fila==null)return; if(datos.Rows.Cast<System.Data.DataRow>().Any(x=>x!= (fila==null?null:fila.Row)&&string.Equals(x[0].ToString(),codigo.Text.Trim(),StringComparison.OrdinalIgnoreCase))){MessageBox.Show("Código repetido");return;} if(mod){fila[0]=codigo.Text.Trim();fila[1]=nombre.Text.Trim();}else datos.Rows.Add(codigo.Text.Trim(),nombre.Text.Trim()); codigo.Clear();nombre.Clear();}; agregar.Click+=(s,e)=>guardar(false); editar.Click+=(s,e)=>guardar(true); eliminar.Click+=(s,e)=>{if(tabla.CurrentRow!=null&&MessageBox.Show("¿Eliminar alumno?","Confirmar",MessageBoxButtons.YesNo)==DialogResult.Yes){var fila=tabla.CurrentRow.DataBoundItem as System.Data.DataRowView;if(fila!=null)fila.Delete();}}; tabla.CellDoubleClick+=(s,e)=>{if(e.RowIndex>=0){codigo.Text=tabla.Rows[e.RowIndex].Cells[0].Value.ToString();nombre.Text=tabla.Rows[e.RowIndex].Cells[1].Value.ToString();}}; Controls.AddRange(new Control[]{new Label{Text="Código",Left=20,Top=20},new Label{Text="Nombre",Left=155,Top=20},codigo,nombre,agregar,editar,eliminar,tabla});
+}}
+}
