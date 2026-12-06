@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registro académico</title>
+<style>body{font:16px Arial,sans-serif;background:#eef3f8;margin:0;color:#23344a}main{max-width:800px;margin:40px auto;padding:25px;background:white;border-radius:12px}form{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}input,button{padding:10px;border:1px solid #bdc8d3;border-radius:5px}button{background:#234e77;color:white;cursor:pointer}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #ddd;padding:10px}</style></head>
+<body><main><h1>Registro académico</h1><p>Administración básica de alumnos</p><form id="registro"><input id="codigo" placeholder="Código" aria-label="Código" required maxlength="25"><input id="nombre" placeholder="Nombre" aria-label="Nombre" required maxlength="100"><button>Guardar</button></form><p id="aviso" role="status"></p><table><thead><tr><th>Código</th><th>Nombre</th><th>Acciones</th></tr></thead><tbody id="lista"></tbody></table></main>
+<script>
+const form=document.getElementById('registro'), codigo=document.getElementById('codigo'), nombre=document.getElementById('nombre'), lista=document.getElementById('lista'), aviso=document.getElementById('aviso');
+let alumnos=[];try{alumnos=JSON.parse(localStorage.getItem('alumnos')||'[]');if(!Array.isArray(alumnos))alumnos=[];}catch(e){alumnos=[];}
+let edit=null;
+function mostrar(){lista.replaceChildren();alumnos.forEach((a,i)=>{const tr=lista.insertRow();tr.insertCell().textContent=a.codigo;tr.insertCell().textContent=a.nombre;const td=tr.insertCell();const b=document.createElement('button');b.textContent='Modificar';b.onclick=()=>{edit=i;codigo.value=a.codigo;nombre.value=a.nombre;};const d=document.createElement('button');d.textContent='Eliminar';d.onclick=()=>{if(confirm('¿Eliminar alumno?')){alumnos.splice(i,1);edit=null;form.reset();guardar();}};td.append(b,' ',d);});}
+function guardar(){try{localStorage.setItem('alumnos',JSON.stringify(alumnos));aviso.textContent='Cambios guardados';}catch(e){aviso.textContent='Cambios guardados solo en memoria';}mostrar();}
+form.onsubmit=e=>{e.preventDefault();let c=codigo.value.trim(),n=nombre.value.trim();if(!c||!n)return;if(alumnos.some((a,i)=>i!==edit&&a.codigo.toLowerCase()===c.toLowerCase())){aviso.textContent='Código repetido';return;}if(edit===null)alumnos.push({codigo:c,nombre:n});else alumnos[edit]={codigo:c,nombre:n};edit=null;form.reset();guardar();};mostrar();
+</script></body></html>
