@@ -1,4 +1,3 @@
-# Registro de alumnos
+# Sistema académico
 
-Práctica nueva generada con asistencia de ChatGPT. Abrir el archivo .csproj con Visual Studio 2019, carga de trabajo de escritorio .NET y paquete de destino .NET Framework 4.8.
-Registro básico en memoria; los datos no se conservan al cerrar. Doble clic para cargar un alumno y modificarlo.
+Práctica desarrollada con asistencia de ChatGPT. Requiere Visual Studio 2019, .NET Framework 4.8 y SQL Server Express LocalDB. Abrir RegistroAcademico.csproj y ejecutar F5. Se crea automáticamente la base de datos AcademicaAngely y las tablas de alumnos, materias, periodos y docentes. Incluye altas, modificaciones, bajas, búsqueda y navegación. Seleccionar una fila para editar y usar Nuevo para agregar. No incluye autenticación ni matrículas todavía.
